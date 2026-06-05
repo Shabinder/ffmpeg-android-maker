@@ -30,6 +30,14 @@ DEP_LD_FLAGS="-L${BUILD_DIR_EXTERNAL}/${ANDROID_ABI}/lib $FFMPEG_EXTRA_LD_FLAGS"
 EXTRA_LDFLAGS="-Wl,-z,max-page-size=16384 $DEP_LD_FLAGS"
 
 ./configure \
+  --disable-everything \
+  --disable-doc \
+  --disable-autodetect \
+  --disable-filters \
+  --disable-swscale \
+  --disable-avdevice \
+  --disable-ffprobe \
+  --enable-small \
   --prefix=${BUILD_DIR_FFMPEG}/${ANDROID_ABI} \
   --enable-cross-compile \
   --target-os=android \
@@ -45,9 +53,17 @@ EXTRA_LDFLAGS="-Wl,-z,max-page-size=16384 $DEP_LD_FLAGS"
   --strip=${FAM_STRIP} \
   --extra-cflags="-O3 -fPIC $DEP_CFLAGS" \
   --extra-ldflags="$EXTRA_LDFLAGS" \
-  --enable-shared \
-  --disable-static \
+  --enable-static \
+  --disable-shared \
   --disable-vulkan \
+  --enable-filter=aresample \
+  --enable-decoder='aac*,ac3*' \
+  --enable-encoder=libmp3lame \
+  --enable-demuxer=mov,mpegts,aac,mp3 \
+  --enable-muxer=mp3,mpegts,aac \
+  --enable-protocol=file,hls,pipe,https \
+  --enable-bsf=aac_adtstoasc \
+  --enable-mbedtls \
   --pkg-config=${PKG_CONFIG_EXECUTABLE} \
   ${EXTRA_BUILD_CONFIGURATION_FLAGS} \
   $ADDITIONAL_COMPONENTS || exit 1
