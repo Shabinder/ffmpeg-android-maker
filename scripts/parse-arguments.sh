@@ -22,6 +22,7 @@ SUPPORTED_LIBRARIES_FREE=(
   "libtwolame"
   "libspeex"
   "libvpx"
+  "libwavpack"
   "libwebp"
   "libfreetype"
   "libfribidi"
@@ -101,6 +102,9 @@ for argument in "$@"; do
     ;;
   --enable-libvpx | -vpx)
     EXTERNAL_LIBRARIES+=("libvpx")
+    ;;
+  --enable-libwavpack | -wavpack)
+    EXTERNAL_LIBRARIES+=("libwavpack")
     ;;
   --enable-libfreetype | -freetype)
     EXTERNAL_LIBRARIES+=("libfreetype")
